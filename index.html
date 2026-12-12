@@ -52,6 +52,7 @@ tfoot td{font-weight:800;font-size:1.1rem}
     <button class="sec" id="nueva">Nueva partida</button></div>
   <div id="jugs"></div>
   <div class="card" id="resumen"></div>
+  <button id="descargar" style="width:100%;margin-bottom:10px">⬇ Descargar información</button>
   <button class="sec" id="deshacer" style="width:100%">↩ Deshacer último punto</button>
 </section>
 
@@ -107,6 +108,28 @@ function cambiar(i,t,d){ if(!d) return; S.pts[i][t]+=d; S.hist.push([i,t,d]); gu
 
 $("empezar").onclick = ()=>{ leerNombres(); S.pts=S.nombres.map(()=>[0,0,0,0]); S.hist=[]; S.jugando=true; guardar(); vistaJuego(); };
 $("deshacer").onclick = ()=>{ const h=S.hist.pop(); if(h){ S.pts[h[0]][h[1]]-=h[2]; guardar(); vistaJuego(); } };
+function descargar(){
+  const f = new Date();
+  const fecha = f.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const iso = f.getFullYear()+"-"+String(f.getMonth()+1).padStart(2,"0")+"-"+String(f.getDate()).padStart(2,"0");
+  const r = S.nombres.map((n,i)=>({n,i,p:totalJ(i)})).sort((a,b)=>b.p-a.p);
+  const gan = r.filter(x=>x.p===r[0].p);
+  let t = "GOLPE - RESUMEN DE LA PARTIDA\nFecha: "+fecha+"\nAño: "+f.getFullYear()+"\n";
+  t += "Valores: "+tipos().map((m,k)=>m[1]+" = "+VALOR[k]).join(", ")+"\n\n";
+  r.forEach(x=>{
+    t += x.n+"\n"+tipos().map((m,k)=>"  "+m[1]+": "+S.pts[x.i][k]+" ("+S.pts[x.i][k]*VALOR[k]+" pts)").join("\n")+"\n  TOTAL: "+x.p+" puntos\n\n";
+  });
+  t += r[0].p===0 ? "Aún no hay puntos.\n" :
+    gan.length>1 ? "Empate entre "+gan.map(x=>x.n).join(" y ")+" con "+r[0].p+" puntos.\n" :
+    "Mejor jugador: "+r[0].n+" con "+r[0].p+" puntos.\n";
+  const url = URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = "golpe-"+iso+".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("descargar").onclick = descargar;
+
 let tNueva;
 $("nueva").onclick = ()=>{
   const b=$("nueva");
