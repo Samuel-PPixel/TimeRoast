@@ -3,148 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Golpe · Marcador</title>
+<title>Mis proyectos</title>
 <style>
-:root{--bg:#f4f1ea;--card:#fff;--tx:#1f2933;--mu:#6b7280;--ac:#7c3aed;--ln:#e5e7eb}
-@media(prefers-color-scheme:dark){:root{--bg:#12121a;--card:#1d1d2b;--tx:#f3f4f6;--mu:#9ca3af;--ln:#33334a}}
+:root{--bg:#faf8f5;--tx:#26262b;--mu:#76767f;--ln:#e6e2da;--card:#fff;--ac:#7c5cff}
+@media(prefers-color-scheme:dark){:root{--bg:#141418;--tx:#ececf0;--mu:#9a9aa5;--ln:#2a2a33;--card:#1c1c23;--ac:#a594ff}}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
-main{max-width:640px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:2.2rem;text-align:center;margin:.4em 0}
-h2{margin:.2em 0 .6em;font-size:1.1rem}
-.card{background:var(--card);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #0002}
-.sub{text-align:center;color:var(--mu);margin-top:-8px}
-button{font:inherit;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--ac);color:#fff;font-weight:700}
-button.sec{background:transparent;color:var(--tx);border:2px solid var(--ln)}
-button:disabled{opacity:.4}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-.opt.sel{outline:3px solid #facc15}
-input{font:inherit;width:100%;padding:10px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);color:var(--tx)}
-label{display:block;margin:10px 0 4px;color:var(--mu);font-size:.9rem}
-.hide{display:none}
-.rank{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;margin:8px 0;background:var(--bg)}
-.rank .m{font-size:1.9rem}.rank b{flex:1}.rank .p{font-size:1.5rem;font-weight:800}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;text-align:center}
-th,td{padding:6px 4px;border-bottom:1px solid var(--ln)}
-td input{width:64px;text-align:center;padding:6px}
-tfoot td{font-weight:800;font-size:1.1rem}
-.bar{display:flex;justify-content:space-between;align-items:center}
+body{margin:0;min-height:100vh;background:transparent;color:var(--tx);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;
+  display:flex;justify-content:center;padding:12vh 20px 60px}
+main{width:100%;max-width:560px}
+h1{font-size:2rem;font-weight:700;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mu);margin:0 0 44px}
+.label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:0 0 12px}
+ul{list-style:none;margin:0;padding:0}
+li+li{margin-top:12px}
+a.proy{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--ln);
+  border-radius:16px;background:var(--card);backdrop-filter:blur(8px);color:inherit;text-decoration:none;
+  transition:transform .15s,border-color .15s,box-shadow .15s}
+a.proy:hover,a.proy:focus-visible{transform:translateY(-2px);border-color:var(--ac);
+  box-shadow:0 6px 20px #0000001a;outline:none}
+.ico{font-size:1.8rem;width:48px;height:48px;display:grid;place-items:center;
+  border-radius:12px;background:var(--bg)}
+.info{flex:1}
+.info b{display:block;font-size:1.1rem}
+.info span{color:var(--mu);font-size:.92rem}
+.flecha{color:var(--ac);font-size:1.3rem}
+
+.fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.fondo i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:flota 12s ease-in-out infinite alternate}
+.fondo i:nth-child(1){width:46vmax;height:46vmax;background:#c4b5fd;top:-12vmax;left:-10vmax}
+.fondo i:nth-child(2){width:40vmax;height:40vmax;background:#fbcfe8;bottom:-14vmax;right:-8vmax;animation-duration:15s;animation-delay:-6s}
+.fondo i:nth-child(3){width:32vmax;height:32vmax;background:#a5f3fc;top:35%;left:45%;animation-duration:18s;animation-delay:-12s}
+@media(prefers-color-scheme:dark){.fondo i{opacity:.28}
+  .fondo i:nth-child(1){background:#6d4aff}.fondo i:nth-child(2){background:#be3a8a}.fondo i:nth-child(3){background:#0e9bb5}}
+@keyframes flota{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(12vmax,8vmax) scale(1.15)}
+  100%{transform:translate(-8vmax,14vmax) scale(.95)}}
+#anim{position:absolute;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.fondo i{animation:none}}
+footer{margin-top:60px;color:var(--mu);font-size:.85rem;text-align:center}
 </style>
 </head>
 <body>
+<div class="fondo"><i></i><i></i><i></i><canvas id="anim"></canvas></div>
 <main>
+  <h1>Mis proyectos</h1>
+  <p class="sub">Cosas que estoy creando.</p>
 
-<section id="inicio">
-  <h1>👋 Hola jugadores</h1>
-  <p class="sub">Marcador para el juego <b>Golpe</b></p>
-  <div class="card">
-    <h2>¿Cuántos juegan?</h2>
-    <div class="row" id="nBtns"></div>
-    <div id="nombres"></div>
-    <p id="medInfo" class="sub"></p>
-    <button id="empezar" style="width:100%;margin-top:8px">Empezar partida</button>
-  </div>
-</section>
+  <p class="label">Proyectos</p>
+  <ul>
+    <li>
+      <a class="proy" href="https://samuel-ppixel.github.io/Golpe/">
+        <span class="ico">🃏</span>
+        <span class="info"><b>Golpe</b><span>Marcador para el juego de cartas</span></span>
+        <span class="flecha">→</span>
+      </a>
+    </li>
+    <!-- Para agregar otro proyecto, copia el bloque <li> de arriba y cambia el enlace y el texto -->
+  </ul>
 
-<section id="juego" class="hide">
-  <div class="bar"><h1 style="margin:0;font-size:1.6rem">Golpe</h1>
-    <button class="sec" id="nueva">Nueva partida</button></div>
-  <div id="jugs"></div>
-  <div class="card" id="resumen"></div>
-  <button id="descargar" style="width:100%;margin-bottom:10px">⬇ Descargar información</button>
-  <button class="sec" id="deshacer" style="width:100%">↩ Deshacer último punto</button>
-</section>
-
+  <footer>Más proyectos próximamente</footer>
 </main>
 <script>
-const MEDALLAS = [["🥇","Oro"],["🥈","Plata"],["🥉","Bronce"],["🧩","Plástico"]];
-const VALOR = [4,3,2,1];
-const PLURAL = ["oros","platas","bronces","plásticos"];
-const KEY = "golpe-marcador";
-let S = {n:2, nombres:[], pts:[], hist:[], jugando:false};
-const $ = id => document.getElementById(id);
-
-function guardar(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function cargar(){ try{ const g = JSON.parse(localStorage.getItem(KEY)); if(g && g.nombres) S = g; }catch(e){} }
-const esc = s => s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-function vistaInicio(){
-  $("nBtns").innerHTML = [2,3,4].map(n=>`<button class="sec opt ${S.n===n?"sel":""}" data-n="${n}">${n} jugadores</button>`).join("");
-  $("nBtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{ leerNombres(); S.n=+b.dataset.n; vistaInicio(); });
-  $("nombres").innerHTML = Array.from({length:S.n},(_,i)=>
-    `<label>Jugador ${i+1}</label><input maxlength="14" value="${esc(S.nombres[i]||"")}" placeholder="Nombre">`).join("");
-  $("medInfo").textContent = "Puntos de: " + MEDALLAS.slice(0,S.n).map(m=>m[0]+" "+m[1]).join(" · ");
-}
-function leerNombres(){ S.nombres = [...$("nombres").querySelectorAll("input")].map((x,i)=>x.value.trim()||("Jugador "+(i+1))); }
-
-function tipos(){ return MEDALLAS.slice(0,S.n); }
-function totalJ(i){ return S.pts[i].slice(0,S.n).reduce((a,b,t)=>a+b*VALOR[t],0); }
-function vistaJuego(){
-  $("inicio").classList.add("hide"); $("juego").classList.remove("hide");
-  $("jugs").innerHTML = S.nombres.map((n,i)=>`<div class="card"><div class="bar"><h2>${esc(n)}</h2>
-    <span class="p" style="font-size:1.5rem;font-weight:800">Total: ${totalJ(i)}</span></div>`+
-    tipos().map((m,t)=>`<div class="rank"><span class="m">${m[0]}</span><b>${m[1]}<br><small style="color:var(--mu);font-weight:400">vale ${VALOR[t]}</small></b>
-      <button class="sec" data-i="${i}" data-t="${t}" data-d="-1">−</button>
-      <input type="number" inputmode="numeric" style="width:70px;text-align:center" value="${S.pts[i][t]}" data-i="${i}" data-t="${t}">
-      <button data-i="${i}" data-t="${t}" data-d="1">+</button></div>`).join("")+`</div>`).join("");
-  $("jugs").querySelectorAll("button").forEach(b=>b.onclick=()=>cambiar(+b.dataset.i,+b.dataset.t,+b.dataset.d));
-  $("jugs").querySelectorAll("input").forEach(x=>x.onchange=()=>{
-    const i=+x.dataset.i,t=+x.dataset.t; cambiar(i,t,(Number(x.value)||0)-S.pts[i][t]); });
-  $("deshacer").disabled = !S.hist.length;
-  const r = S.nombres.map((n,i)=>({n,i,p:totalJ(i)})).sort((a,b)=>b.p-a.p);
-  const gan = r.filter(x=>x.p===r[0].p);
-  $("resumen").innerHTML = `<h2>📋 Resumen</h2>`+
-    (r[0].p===0 ? `<p class="sub">Aún no hay puntos.</p>` :
-    gan.length>1 ? `<p style="font-size:1.2rem">🤝 Empate entre <b>${gan.map(x=>esc(x.n)).join(" y ")}</b> con ${r[0].p} puntos.</p>` :
-    `<p style="font-size:1.2rem">⭐ El mejor jugador es <b>${esc(r[0].n)}</b> con ${r[0].p} puntos.</p>`)+
-    r.map(x=>{ const i=x.i;
-      return `<div style="padding:10px 0;border-top:1px solid var(--ln)"><b>${esc(x.n)}</b>: `+
-      tipos().map((m,t)=>`${S.pts[i][t]} ${PLURAL[t]} (${S.pts[i][t]*VALOR[t]} pts)`).join(", ")+
-      `<br><b>Total: ${x.p} puntos</b></div>`; }).join("")+
-    `<p class="sub" style="margin-bottom:0">${tipos().map((m,t)=>m[0]+" = "+VALOR[t]).join(" · ")}</p>`;
-}
-function cambiar(i,t,d){ if(!d) return; S.pts[i][t]+=d; S.hist.push([i,t,d]); guardar(); vistaJuego(); }
-
-$("empezar").onclick = ()=>{ leerNombres(); S.pts=S.nombres.map(()=>[0,0,0,0]); S.hist=[]; S.jugando=true; guardar(); vistaJuego(); };
-$("deshacer").onclick = ()=>{ const h=S.hist.pop(); if(h){ S.pts[h[0]][h[1]]-=h[2]; guardar(); vistaJuego(); } };
-function descargar(){
-  const f = new Date();
-  const fecha = f.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  const iso = f.getFullYear()+"-"+String(f.getMonth()+1).padStart(2,"0")+"-"+String(f.getDate()).padStart(2,"0");
-  const r = S.nombres.map((n,i)=>({n,i,p:totalJ(i)})).sort((a,b)=>b.p-a.p);
-  const gan = r.filter(x=>x.p===r[0].p);
-  let t = "GOLPE - RESUMEN DE LA PARTIDA\nFecha: "+fecha+"\nAño: "+f.getFullYear()+"\n";
-  t += "Valores: "+tipos().map((m,k)=>m[1]+" = "+VALOR[k]).join(", ")+"\n\n";
-  r.forEach(x=>{
-    t += x.n+"\n"+tipos().map((m,k)=>"  "+m[1]+": "+S.pts[x.i][k]+" ("+S.pts[x.i][k]*VALOR[k]+" pts)").join("\n")+"\n  TOTAL: "+x.p+" puntos\n\n";
-  });
-  t += r[0].p===0 ? "Aún no hay puntos.\n" :
-    gan.length>1 ? "Empate entre "+gan.map(x=>x.n).join(" y ")+" con "+r[0].p+" puntos.\n" :
-    "Mejor jugador: "+r[0].n+" con "+r[0].p+" puntos.\n";
-  const url = URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"}));
-  const a = document.createElement("a");
-  a.href = url; a.download = "golpe-"+iso+".txt";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-$("descargar").onclick = descargar;
-
-let tNueva;
-$("nueva").onclick = ()=>{
-  const b=$("nueva");
-  if(!b.dataset.seguro){
-    b.dataset.seguro="1"; b.textContent="¿Seguro? Toca otra vez";
-    tNueva=setTimeout(()=>{ delete b.dataset.seguro; b.textContent="Nueva partida"; },4000);
-    return;
+(function(){
+  const cv=document.getElementById("anim"), c=cv.getContext("2d");
+  const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const oscuro=matchMedia("(prefers-color-scheme: dark)");
+  let W,H,P=[],m={x:-999,y:-999},raf;
+  function medir(){
+    const d=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+    const n=Math.min(70,Math.round(W*H/16000));
+    P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,r:2+Math.random()*3}));
   }
-  clearTimeout(tNueva); delete b.dataset.seguro; b.textContent="Nueva partida";
-  S.jugando=false; S.hist=[]; guardar();
-  $("juego").classList.add("hide"); $("inicio").classList.remove("hide"); vistaInicio();
-};
-
-cargar();
-if(S.jugando){ vistaJuego(); } else { vistaInicio(); }
+  function dibujar(){
+    c.clearRect(0,0,W,H);
+    const col=oscuro.matches?"190,170,255":"110,80,230";
+    for(const p of P){
+      const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);
+      if(d<140){p.vx+=dx/d*.06;p.vy+=dy/d*.06;}           // se apartan del dedo/cursor
+      p.vx*=.995;p.vy*=.995;
+      const v=Math.hypot(p.vx,p.vy); if(v<.25){p.vx*=1.05;p.vy*=1.05;} if(v>1.6){p.vx*=.95;p.vy*=.95;}
+      if(!quieto){p.x+=p.vx;p.y+=p.vy;}
+      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20; if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+    }
+    for(let i=0;i<P.length;i++){
+      for(let j=i+1;j<P.length;j++){
+        const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);
+        if(d<150){c.strokeStyle=`rgba(${col},${(1-d/150)*.35})`;c.lineWidth=1;
+          c.beginPath();c.moveTo(P[i].x,P[i].y);c.lineTo(P[j].x,P[j].y);c.stroke();}
+      }
+      c.fillStyle=`rgba(${col},.65)`;c.beginPath();c.arc(P[i].x,P[i].y,P[i].r,0,7);c.fill();
+    }
+    if(!quieto) raf=requestAnimationFrame(dibujar);
+  }
+  addEventListener("pointermove",e=>{m.x=e.clientX;m.y=e.clientY;});
+  addEventListener("pointerleave",()=>{m.x=m.y=-999;});
+  addEventListener("resize",()=>{medir();if(quieto)dibujar();});
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden)cancelAnimationFrame(raf); else if(!quieto)dibujar(); });
+  medir();dibujar();
+})();
 </script>
 </body>
 </html>
