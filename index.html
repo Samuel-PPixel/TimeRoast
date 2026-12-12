@@ -3,10 +3,203 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi página</title>
+  <meta name="description" content="Página de bienvenida con saludo animado">
+  <title>Hola Yunior</title>
+  <style>
+    /* ===== Reset y variables ===== */
+    :root {
+      --color-texto: #ffffff;
+      --color-sombra: rgba(0, 0, 0, 0.45);
+      --velocidad-fondo: 18s;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    /* ===== Fondo animado accesible (colores suaves, buen contraste) ===== */
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(
+        -45deg,
+        #1e3a8a,  /* azul profundo */
+        #4c1d95,  /* violeta */
+        #0f766e,  /* verde azulado */
+        #1e40af   /* azul */
+      );
+      background-size: 400% 400%;
+      animation: moverFondo var(--velocidad-fondo) ease infinite;
+    }
+
+    @keyframes moverFondo {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Capa decorativa con burbujas ===== */
+    .burbujas {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none; /* no interfiere con la interacción */
+    }
+
+    .burbuja {
+      position: absolute;
+      bottom: -150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(2px);
+      animation: subir linear infinite;
+    }
+
+    @keyframes subir {
+      to {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* ===== Contenido principal ===== */
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 800;
+      color: var(--color-texto);
+      letter-spacing: 2px;
+      text-shadow:
+        0 4px 20px var(--color-sombra),
+        0 1px 3px rgba(0, 0, 0, 0.6);
+      animation:
+        aparecer 1.2s cubic-bezier(0.16, 1, 0.3, 1) both,
+        flotar 4s ease-in-out 1.2s infinite;
+    }
+
+    /* Resaltado del nombre con degradado animado */
+    h1 .nombre {
+      background: linear-gradient(90deg, #fde68a, #fca5a5, #93c5fd, #fde68a);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brillo 6s linear infinite;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+        filter: blur(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    @keyframes brillo {
+      to { background-position: 300% center; }
+    }
+
+    /* Subtítulo */
+    .subtitulo {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+      letter-spacing: 1px;
+      animation: aparecer 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+    }
+
+    /* Línea decorativa animada */
+    .linea {
+      width: 120px;
+      height: 3px;
+      margin: 1.5rem auto 0;
+      border-radius: 3px;
+      background: linear-gradient(90deg, transparent, #fde68a, transparent);
+      animation: expandir 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+    }
+
+    @keyframes expandir {
+      from { width: 0; opacity: 0; }
+      to   { width: 120px; opacity: 1; }
+    }
+
+    /* ===== Accesibilidad: respetar preferencias de movimiento ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      body { animation: none; background-position: 0% 50%; }
+      .burbuja { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hola, esta es mi página web</h1>
-  <p>Creada desde el teléfono con GitHub Pages.</p>
+  <!-- Burbujas decorativas (ocultas a lectores de pantalla) -->
+  <div class="burbujas" aria-hidden="true"></div>
+
+  <main class="contenedor">
+    <h1>Hola <span class="nombre">Yunior</span></h1>
+    <p class="subtitulo">Bienvenido a mi web ✨</p>
+    <div class="linea" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    // Generar burbujas dinámicamente
+    const contenedorBurbujas = document.querySelector('.burbujas');
+    const cantidadBurbujas = 15;
+
+    // Respetar preferencia de movimiento reducido
+    const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!movimientoReducido) {
+      for (let i = 0; i < cantidadBurbujas; i++) {
+        const burbuja = document.createElement('div');
+        burbuja.classList.add('burbuja');
+
+        const tamano = Math.random() * 80 + 20; // 20px - 100px
+        const posicionX = Math.random() * 100;   // %
+        const duracion = Math.random() * 10 + 10; // 10s - 20s
+        const retraso = Math.random() * 10;       // 0s - 10s
+
+        burbuja.style.width = `${tamano}px`;
+        burbuja.style.height = `${tamano}px`;
+        burbuja.style.left = `${posicionX}%`;
+        burbuja.style.animationDuration = `${duracion}s`;
+        burbuja.style.animationDelay = `${retraso}s`;
+
+        contenedorBurbujas.appendChild(burbuja);
+      }
+    }
+  </script>
 </body>
 </html>
